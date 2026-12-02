@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТҮҮХ & НИЙГЭМ — Багш Г.Болорцэцэгийн сургалтын платформ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Дээд зэрэглэлийн гэрэлтсэн дулаан дэвсгэр болон хөдөлгөөнүүд */
+        body {
+            background-color: #FDFBF7;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-1.5deg); }
+        }
+        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+        .animate-float-rev { animation: floatReverse 7s ease-in-out infinite; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .premium-shadow {
+            box-shadow: 0 20px 50px -12px rgba(217, 119, 6, 0.12), 0 8px 24px -6px rgba(15, 23, 42, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900 bg-grid-pattern overflow-x-hidden">
+
+    <!-- Чимэглэлийн гэрлэн бөмбөлгүүд -->
+    <div class="fixed top-20 -left-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed top-40 -right-24 w-96 h-96 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. FLOATING PILL NAVBAR (Хөвөгч тансаг шилэн цэс) -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6">
+        <div class="max-w-7xl mx-auto glass-card border border-white/80 rounded-full px-4 sm:px-6 h-16 flex items-center justify-between shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/70">
+            <!-- Багшийн Лого / Нэр -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-orange-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/30 group-hover:rotate-6 group-hover:scale-105 transition-all">
+                    <i class="fa-solid fa-landmark text-base"></i>
+                </div>
+                <div>
+                    <span class="font-display font-black text-base tracking-tight text-slate-900 block leading-none">
+                        ТҮҮХ & <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600">НИЙГЭМ</span>
+                    </span>
+                    <span class="text-[10px] font-extrabold text-slate-500 tracking-wide">Г.Болорцэцэг багшийн анги</span>
+                </div>
+            </a>
+
+            <!-- Шинэчилсэн Үндсэн Цэсүүд -->
+            <nav class="hidden lg:flex items-center gap-0.5 text-xs font-extrabold text-slate-600">
+                <a href="#portal-hub" onclick="openHubTab('attendance')" class="px-2.5 py-2 rounded-full hover:bg-amber-50/90 hover:text-amber-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-check text-amber-600"></i> Ирц
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('schedule')" class="px-2.5 py-2 rounded-full hover:bg-sky-50/90 hover:text-sky-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-sky-600"></i> Хуваарь
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('grades')" class="px-2.5 py-2 rounded-full hover:bg-emerald-50/90 hover:text-emerald-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-line text-emerald-600"></i> Дүн
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('homework')" class="px-2.5 py-2 rounded-full hover:bg-orange-50/90 hover:text-orange-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open-reader text-orange-600"></i> Даалгавар
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('lessons')" class="px-2.5 py-2 rounded-full hover:bg-indigo-50/90 hover:text-indigo-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-laptop-file text-indigo-600"></i> Цахим хичээл
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('exams')" class="px-2.5 py-2 rounded-full hover:bg-rose-50/90 hover:text-rose-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-pen text-rose-600"></i> Шалгалт
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('textbooks')" class="px-2.5 py-2 rounded-full hover:bg-teal-50/90 hover:text-teal-700 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-book text-teal-600"></i> Сурах бичиг
+                </a>
+                <!-- Бусад цэс (Dropdown) -->
+                <div class="relative group">
+                    <button class="px-2.5 py-2 rounded-full hover:bg-slate-100 hover:text-slate-900 transition-all flex items-center gap-1">
+                        <span>Бусад</span>
+                        <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                    </button>
+                    <div class="hidden group-hover:block absolute right-0 top-full pt-2.5 w-60 z-50">
+                        <div class="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-2xl p-2 space-y-1">
+                            <a href="#portal-hub" onclick="openHubTab('curriculum')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-colors">
+                                <i class="fa-solid fa-list-check text-blue-600 w-4"></i> Сургалтын хөтөлбөр
+                            </a>
+                            <a href="#portal-hub" onclick="openHubTab('announcements')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-red-50 text-slate-700 hover:text-red-700 transition-colors">
+                                <i class="fa-solid fa-bullhorn text-red-500 w-4"></i> Зарлал мэдээлэл
+                            </a>
+                            <a href="#portal-hub" onclick="openHubTab('podcast')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-purple-50 text-slate-700 hover:text-purple-700 transition-colors">
+                                <i class="fa-solid fa-headphones text-purple-600 w-4"></i> Подкаст
+                            </a>
+                            <a href="#portal-hub" onclick="openHubTab('feedback')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-pink-50 text-slate-700 hover:text-pink-700 transition-colors">
+                                <i class="fa-solid fa-comment-dots text-pink-600 w-4"></i> Санал хүсэлт
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Үйлдлийн товчнууд -->
+            <div class="hidden md:flex items-center gap-2 shrink-0" id="auth-area-desktop">
+                <button onclick="openLoginModal()" class="text-xs sm:text-sm font-extrabold text-slate-700 hover:text-amber-700 px-4 py-2 rounded-full hover:bg-amber-50/80 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-to-bracket text-amber-600"></i> Нэвтрэх
+                </button>
+                <a href="#teacher" class="rounded-full px-4 py-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-amber-600 via-orange-500 to-indigo-600 hover:shadow-lg hover:shadow-amber-500/30 hover:scale-[1.02] transition-all flex items-center gap-1.5">
+                    <span>Багштай холбогдох</span>
+                </a>
+            </div>
+
+            <!-- Гар утасны цэс товч -->
+            <button id="mobile-btn" class="lg:hidden text-slate-700 hover:text-amber-600 p-2">
+                <i class="fa-solid fa-bars-staggered text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Гар утасны цэс -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 bg-white/95 backdrop-blur-2xl border border-slate-200 rounded-3xl p-5 shadow-2xl max-h-[80vh] overflow-y-auto">
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <a href="#portal-hub" onclick="openHubTab('attendance'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-amber-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check text-amber-600"></i> Ирц
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('schedule'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-sky-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-sky-600"></i> Хичээлийн хуваарь
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('grades'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-emerald-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-emerald-600"></i> Дүн
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('homework'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-orange-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-book-open-reader text-orange-600"></i> Гэрийн даалгавар
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('curriculum'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-blue-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-blue-600"></i> Сургалтын хөтөлбөр
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('announcements'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-red-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-red-500"></i> Зарлал мэдээлэл
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('textbooks'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-teal-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-book text-teal-600"></i> Сурах бичиг
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('podcast'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-purple-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-headphones text-purple-600"></i> Подкаст
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('lessons'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-laptop-file text-indigo-600"></i> Цахим хичээл
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('exams'); closeMobileMenu();" class="p-2.5 rounded-2xl bg-slate-50 hover:bg-rose-50 text-slate-800 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-file-pen text-rose-600"></i> Шалгалт
+                </a>
+                <a href="#portal-hub" onclick="openHubTab('feedback'); closeMobileMenu();" class="col-span-2 p-2.5 rounded-2xl bg-pink-50/70 hover:bg-pink-100 text-pink-800 font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-pink-600"></i> Санал хүсэлт илгээх
+                </a>
+            </div>
+            <div class="flex gap-3" id="auth-area-mobile">
+                <button onclick="openLoginModal(); closeMobileMenu();" class="flex-1 py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-sm font-bold">Нэвтрэх</button>
+                <a href="#teacher" onclick="closeMobileMenu()" class="flex-1 py-2.5 rounded-2xl bg-amber-600 text-white text-sm font-bold text-center">Багшийн тухай</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (Хэн ч харсан "Хөөх!" гэх гайхалтай нүүр хэсэг) -->
+    <section id="bridge" class="pt-32 pb-16 lg:pt-40 lg:pb-24 px-4 relative">
+        <div class="max-w-6xl mx-auto text-center relative">
+            
+            <!-- Хөвөгч гоёмсог тэмдэглэлүүд (Desktop дээр харагдана) -->
+            <div class="hidden xl:flex items-center gap-3 glass-card border border-white px-4 py-3 rounded-2xl shadow-xl absolute -left-8 top-12 animate-float-slow text-left">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-black">🏛️</div>
+                <div>
+                    <p class="text-xs font-black text-slate-900">1206 он • Их Монгол</p>
+                    <p class="text-[11px] font-semibold text-slate-500">Түүхэн он цагийн хэлхээс</p>
+                </div>
+            </div>
+
+            <div class="hidden xl:flex items-center gap-3 glass-card border border-white px-4 py-3 rounded-2xl shadow-xl absolute -right-8 top-20 animate-float-rev text-left">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg font-black">✨</div>
+                <div>
+                    <p class="text-xs font-black text-slate-900">Шинэлэг Арга Зүй</p>
+                    <p class="text-[11px] font-semibold text-slate-500">Интерактив цахим хичээл</p>
+                </div>
+            </div>
+
+            <!-- Шинэчлэлийн тэмдэг -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-amber-200/90 shadow-md shadow-amber-500/5 text-xs font-extrabold text-slate-700 mb-7">
+                <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white">6–12 АНГИ & ЭЕШ</span>
+                <span>Сурагч • Эцэг эх • Багшийг холбосон ухаалаг орчин</span>
+                <span class="text-base">✨</span>
+            </div>
+
+            <!-- Том гарчиг -->
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 leading-[1.08] mb-6">
+                Түүхийг зөвхөн цээжлэх бус,<br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-500 to-indigo-600">учир шалтгааныг нь</span> ойлгоё.
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
+                Г.Болорцэцэг багшийн цахим анги: Монголын ба Дэлхийн түүх, Нийгэм судлалын хичээлийг орчин үеийн интерактив аргаар суралцаж, эцэг эхчүүд хүүхдийнхээ ахицыг шууд хянах платформ.
+            </p>
+
+            <!-- Хайлтын хэсэг -->
+            <div class="max-w-xl mx-auto mb-14">
+                <div class="relative flex items-center bg-white border-2 border-slate-200/80 focus-within:border-amber-500 rounded-2xl p-2 premium-shadow transition-all">
+                    <span class="pl-3.5 pr-2 text-amber-600 text-lg"><i class="fa-solid fa-compass"></i></span>
+                    <input type="text" id="heroSearch" placeholder="Сэдэв хайх (жнь: Их Монгол Улс, Үндсэн хууль, ЭЕШ тест...)" class="w-full bg-transparent text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none px-2 py-2 font-semibold">
+                    <button onclick="handleSearch()" class="bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-all shrink-0 shadow-md shadow-amber-500/25">
+                        Хайх
+                    </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs font-bold text-slate-500">
+                    <span>Түгээмэл сэдэв:</span>
+                    <button onclick="quickSearch('Монголын Эзэнт Гүрэн')" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-amber-50 text-slate-700 border border-slate-200/80 shadow-sm transition-all">🐎 Монголын түүх</button>
+                    <button onclick="quickSearch('Эрх зүй ба Үндсэн хууль')" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-indigo-50 text-slate-700 border border-slate-200/80 shadow-sm transition-all">⚖️ Эрх зүй, Нийгэм</button>
+                    <button onclick="quickSearch('Нийгмийн ухаан ЭЕШ 800')" class="px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-emerald-50 text-slate-700 border border-slate-200/80 shadow-sm transition-all">🎯 ЭЕШ Бэлтгэл</button>
+                </div>
+            </div>
+
+            <!-- ИНТЕРАКТИВ ХОС ДЭЛГЭЦ (Сурагч ба Эцэг эх горим солих) -->
+            <div class="max-w-5xl mx-auto mt-6">
+                <!-- Горим солигч товч -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-lg mb-6">
+                    <button id="tab-student" onclick="switchPortal('student')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-600 to-orange-500 text-white shadow-md transition-all flex items-center gap-2">
+                        <span>📜</span> Сурагчийн сорил
+                    </button>
+                    <button id="tab-parent" onclick="switchPortal('parent')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-2">
+                        <span>👨‍👩‍👧‍👦</span> Эцэг эхийн хяналт
+                    </button>
+                </div>
+
+                <!-- Дэлгэцийн хүрээ -->
+                <div class="rounded-[2.25rem] glass-card border border-white p-3.5 sm:p-6 premium-shadow text-left transition-all ring-1 ring-slate-200/70">
+                    
+                    <!-- 1. СУРАГЧИЙН ХАРАГДАЦ -->
+                    <div id="view-student" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Зүүн тал: Сурагчийн ахиц -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-amber-50 via-orange-50/70 to-white rounded-3xl border border-amber-200/60 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">🔥 9 өдөр дараалсан</span>
+                                    <span class="text-xs font-extrabold text-amber-700">11-р анги • Тэмүүлэн</span>
+                                </div>
+                                <h3 class="font-display text-xl font-black text-slate-900 mb-2">Өнөөдрийн түүхэн сорил</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mb-5">XIII зууны Монголын төрийн байгуулал сэдвээр сорил бөглөж <strong>+100 од</strong> аваарай!</p>
+                                
+                                <!-- Ахицын зураас -->
+                                <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm mb-4">
+                                    <div class="flex justify-between text-xs font-extrabold mb-2">
+                                        <span class="text-slate-600">ЭЕШ бэлтгэлийн явц</span>
+                                        <span class="text-emerald-600">78% дууссан</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="w-[78%] h-full bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-500 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between bg-white px-4 py-3.5 rounded-2xl border border-amber-100 shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🎖️</span>
+                                    <div>
+                                        <p class="text-xs font-black text-slate-800">Цол: Залуу Түүхч</p>
+                                        <p class="text-[11px] font-semibold text-slate-500">Нийт 1,850 XP оноотой</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-xs font-black text-amber-700">Топ 5%</span>
+                            </div>
+                        </div>
+
+                        <!-- Баруун тал: Интерактив Түүх / Нийгмийн асуулт -->
+                        <div class="lg:col-span-7 bg-slate-50/80 rounded-3xl border border-slate-200/70 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/70">
+                                    <span class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">🏛️ Түүхийн сорил #12</span>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">+50 XP</span>
+                                </div>
+                                <p class="font-display text-base sm:text-lg font-black text-slate-900 mb-5">
+                                    1206 онд Онон мөрний эхэнд болсон Их Хуралдайгаар Тэмүжинд ямар цол өргөмжилсөн бэ?
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                                    <button onclick="checkQuiz(false, this)" class="quiz-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-amber-400 hover:shadow-md font-extrabold text-slate-700 text-sm transition-all text-left">
+                                        А. Сэцэн хаан
+                                    </button>
+                                    <button onclick="checkQuiz(true, this)" class="quiz-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-amber-400 hover:shadow-md font-extrabold text-slate-700 text-sm transition-all text-left">
+                                        Б. Чингис хаан
+                                    </button>
+                                    <button onclick="checkQuiz(false, this)" class="quiz-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-amber-400 hover:shadow-md font-extrabold text-slate-700 text-sm transition-all text-left">
+                                        В. Хубилай хаан
+                                    </button>
+                                    <button onclick="checkQuiz(false, this)" class="quiz-opt p-3.5 rounded-2xl bg-white border-2 border-slate-200/90 hover:border-amber-400 hover:shadow-md font-extrabold text-slate-700 text-sm transition-all text-left">
+                                        Г. Өгэдэй хаан
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="quiz-feedback" class="p-3.5 rounded-2xl bg-white border border-slate-200/80 text-xs font-bold text-slate-600 flex items-center justify-between">
+                                <span>💡 Зөв хариултыг сонгоод мэдлэгээ шалгаарай.</span>
+                                <button onclick="showToast('Багшийн тайлбар: 1206 онд Монгол овог аймгуудыг нэгтгэж Их Монгол Улсыг байгуулан Чингис хаан хэмээн өргөмжилсөн.')" class="text-amber-700 hover:underline font-extrabold">Багшийн тайлбар?</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. ЭЦЭГ ЭХИЙН ХЯНАЛТЫН ХАРАГДАЦ -->
+                    <div id="view-parent" class="hidden grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Зүүн тал -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-indigo-50 via-sky-50 to-white rounded-3xl border border-indigo-200/60 p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">● Багшийн үнэлгээ: Сайн</span>
+                                    <span class="text-xs font-extrabold text-slate-500">11-р анги</span>
+                                </div>
+                                <h3 class="font-display text-xl font-black text-slate-900 mb-1">Тэмүүлэнгийн тайлан</h3>
+                                <p class="text-xs text-slate-600 mb-5">Нийгмийн ухааны ЭЕШ-ийн сорил дээр <strong>740 оноо</strong> авч ахиц гаргалаа.</p>
+                                
+                                <div class="space-y-3">
+                                    <div class="bg-white p-3.5 rounded-2xl border border-indigo-100 shadow-sm flex justify-between items-center">
+                                        <span class="text-xs font-extrabold text-slate-700">🏛️ Монголын түүх</span>
+                                        <span class="text-xs font-black text-emerald-600">92% (Маш сайн)</span>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-2xl border border-indigo-100 shadow-sm flex justify-between items-center">
+                                        <span class="text-xs font-extrabold text-slate-700">⚖️ Нийгэм, Эдийн засаг</span>
+                                        <span class="text-xs font-black text-indigo-600">85% (Тогтвортой)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="showToast('Багш Г.Болорцэцэгээс хүүхдийнхээ талаар зөвлөгөө авах хүсэлт илгээгдлээ!')" class="mt-4 w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-all shadow-md shadow-indigo-500/20">
+                                💬 Багштай шууд холбогдох
+                            </button>
+                        </div>
+
+                        <!-- Баруун тал -->
+                        <div class="lg:col-span-7 bg-slate-50/80 rounded-3xl border border-slate-200/70 p-6 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-display text-base font-black text-slate-900 mb-3">📝 Багш Г.Болорцэцэгийн хувийн тэмдэглэл</h4>
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm mb-4 space-y-2.5">
+                                    <div class="flex items-center gap-2 text-xs font-extrabold text-slate-800">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                        <span>Өчигдөр • 19:30</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                        "Тэмүүлэн түүхэн үйл явдлын учир шалтгааныг задлан шинжлэх чадвар маш сайн байна. Харин эдийн засгийн макро үзүүлэлтүүдийн бодлого дээр нэмэлт дасгал ажиллах хэрэгтэй."
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-center justify-between">
+                                <span>📅 Дараагийн эцэг эх, багшийн цахим уулзалт: <strong>Бямба гараг 14:00</strong></span>
+                                <button onclick="showToast('Уулзалтын тов хуанлид хадгалагдлаа')" class="font-black underline text-amber-800">Бүртгүүлэх</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ЦАХИМ АНГИЙН УДИРДЛАГЫН САМБАР -->
+    <section id="portal-hub" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="px-3.5 py-1 rounded-full bg-amber-100/80 text-amber-800 text-xs font-extrabold uppercase tracking-widest">ЦАХИМ АНГИЙН СИСТЕМ</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text-slate-900 mt-3">Сургалтын Удирдлагын Самбар</h2>
+            </div>
+
+            <!-- 11 Таб товч (Бүх цэсүүд) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+                <button onclick="openHubTab('attendance')" data-hub="attendance" class="hub-tab-btn p-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-500 text-white font-extrabold text-xs shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-calendar-check"></i> Ирц
+                </button>
+                <button onclick="openHubTab('schedule')" data-hub="schedule" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-clock text-sky-600"></i> Хичээлийн хуваарь
+                </button>
+                <button onclick="openHubTab('grades')" data-hub="grades" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-chart-line text-emerald-600"></i> Дүн
+                </button>
+                <button onclick="openHubTab('homework')" data-hub="homework" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-book-open-reader text-orange-600"></i> Гэрийн даалгавар
+                </button>
+                <button onclick="openHubTab('curriculum')" data-hub="curriculum" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-list-check text-blue-600"></i> Сургалтын хөтөлбөр
+                </button>
+                <button onclick="openHubTab('announcements')" data-hub="announcements" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-bullhorn text-red-500"></i> Зарлал мэдээлэл
+                </button>
+                <button onclick="openHubTab('textbooks')" data-hub="textbooks" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-book text-teal-600"></i> Сурах бичиг
+                </button>
+                <button onclick="openHubTab('podcast')" data-hub="podcast" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-headphones text-purple-600"></i> Подкаст
+                </button>
+                <button onclick="openHubTab('lessons')" data-hub="lessons" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-laptop-file text-indigo-600"></i> Цахим хичээл
+                </button>
+                <button onclick="openHubTab('exams')" data-hub="exams" class="hub-tab-btn p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-file-pen text-rose-600"></i> Шалгалт
+                </button>
+                <button onclick="openHubTab('feedback')" data-hub="feedback" class="hub-tab-btn col-span-2 sm:col-span-1 lg:col-span-2 p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 text-slate-700 hover:border-amber-400 hover:shadow-md font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-comment-dots text-pink-600"></i> Санал хүсэлт
+                </button>
+            </div>
+
+            <!-- Агуулгын хайрцаг -->
+            <div class="glass-card border border-white rounded-[2.25rem] p-6 sm:p-9 premium-shadow ring-1 ring-slate-200/70">
+                
+                <!-- 1. ИРЦ -->
+                <div id="hub-attendance" class="hub-panel">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📅 Сурагчийн Ирцийн Бүртгэл</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Багш Г.Болорцэцэгийн хичээлийн ирц (Эцэг эхэд шууд мэдэгдэл очно)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">Ирсэн: 22</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold">Чөлөөтэй: 1</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold">Тасалсан: 0</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 hover:shadow-md transition-all">
+                            <div class="flex justify-between text-xs font-extrabold text-emerald-700 mb-1">
+                                <span>Даваа • 11/30</span>
+                                <span>✔ Ирсэн</span>
+                            </div>
+                            <p class="font-extrabold text-slate-800 text-sm">Монголын Эзэнт Гүрэн</p>
+                            <span class="text-[11px] font-semibold text-slate-500">10:00 - 11:20 (Цагтаа ирсэн)</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 hover:shadow-md transition-all">
+                            <div class="flex justify-between text-xs font-extrabold text-emerald-700 mb-1">
+                                <span>Лхагва • 11/25</span>
+                                <span>✔ Ирсэн</span>
+                            </div>
+                            <p class="font-extrabold text-slate-800 text-sm">Үндсэн хуулийн эрх зүй</p>
+                            <span class="text-[11px] font-semibold text-slate-500">14:00 - 15:20 (Идэвхтэй)</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 hover:shadow-md transition-all">
+                            <div class="flex justify-between text-xs font-extrabold text-amber-700 mb-1">
+                                <span>Баасан • 11/20</span>
+                                <span>📝 Чөлөөтэй</span>
+                            </div>
+                            <p class="font-extrabold text-slate-800 text-sm">Макро эдийн засаг</p>
+                            <span class="text-[11px] font-semibold text-slate-500">Эцэг эхээс чөлөө авсан</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 hover:shadow-md transition-all">
+                            <div class="flex justify-between text-xs font-extrabold text-emerald-700 mb-1">
+                                <span>Даваа • 11/16</span>
+                                <span>✔ Ирсэн</span>
+                            </div>
+                            <p class="font-extrabold text-slate-800 text-sm">ЭЕШ-ийн сорил задлан</p>
+                            <span class="text-[11px] font-semibold text-slate-500">10:00 - 11:20 (Цагтаа ирсэн)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. ХИЧЭЭЛИЙН ХУВААРЬ -->
+                <div id="hub-schedule" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">🕒 Долоо Хоногийн Хичээлийн Хуваарь</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Танхимын болон Zoom цахим давтлагын цагийн хуваарь</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-800 text-xs font-extrabold">2026 оны Намрын улирал</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">ДАВАА & ЛХАГВА</span>
+                            <h4 class="font-display font-black text-lg text-slate-900 mt-3">10:00 – 11:20</h4>
+                            <p class="text-sm font-extrabold text-slate-700 mt-1">Монголын Түүх (10–11 анги)</p>
+                            <p class="text-xs font-semibold text-slate-500 mt-2">📍 304 тоот танхим • Г.Болорцэцэг багш</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">МЯГМАР & ПҮРЭВ</span>
+                            <h4 class="font-display font-black text-lg text-slate-900 mt-3">15:00 – 16:30</h4>
+                            <p class="text-sm font-extrabold text-slate-700 mt-1">Нийгэм судлал ЭЕШ Бэлтгэл</p>
+                            <p class="text-xs font-semibold text-slate-500 mt-2">📍 304 тоот танхим • 12-р анги</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-sky-50/80 border border-sky-200 shadow-sm">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-extrabold">БЯМБА (ЦАХИМ)</span>
+                            <h4 class="font-display font-black text-lg text-slate-900 mt-3">11:00 – 12:30</h4>
+                            <p class="text-sm font-extrabold text-slate-700 mt-1">Нээлттэй Давтлага & Асуулт Хариулт</p>
+                            <button onclick="showToast('Zoom цахим хичээлийн холбоос хуулагдлаа')" class="mt-3 text-xs font-black text-sky-700 hover:underline">🔗 Цахим ангид орох →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ДҮН -->
+                <div id="hub-grades" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📊 Сурагчийн Дүн ба Ахицын Тайлан</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Сэдэв бүрийн үнэлгээ болон ЭЕШ-ийн жишиг оноо</p>
+                        </div>
+                        <span class="px-4 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">Дундаж голч: 91.5% (A)</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-extrabold text-sm text-slate-800">🏛️ Монголын Эртний ба Дундад зууны түүх</span>
+                                <span class="font-black text-sm text-emerald-600">95 / 100 (A)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="w-[95%] h-full bg-emerald-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-extrabold text-sm text-slate-800">⚖️ Улс төр ба Эрх зүйн үндэс</span>
+                                <span class="font-black text-sm text-indigo-600">89 / 100 (B+)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="w-[89%] h-full bg-indigo-500 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-extrabold text-sm text-slate-800">🎯 Нийгмийн ухааны ЭЕШ жишиг сорил #4</span>
+                                <span class="font-black text-sm text-amber-600">760 / 800 оноо</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="w-[92%] h-full bg-amber-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ПОДКАСТ -->
+                <div id="hub-podcast" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">🎧 "Түүхэн Жим" Аудио Подкаст</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Г.Болорцэцэг багшийн бэлтгэсэн сонирхолтой түүхэн өгүүлэл, сонсдог хичээлүүд</p>
+                        </div>
+                        <button onclick="openPodcastModal()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-md shadow-purple-500/20 flex items-center gap-2 self-start sm:self-auto transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> + Шинэ подкаст нэмэх
+                        </button>
+                    </div>
+
+                    <!-- Идэвхтэй аудио тоглуулагч (Аудио файл оруулсан үед бодитоор тоглоно) -->
+                    <div id="podcast-player-bar" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-700 via-indigo-700 to-slate-900 text-white shadow-xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-wave-square text-amber-300"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-200">ОДОО ТОГЛУУЛЖ БАЙНА</span>
+                                    <h4 id="now-playing-title" class="font-display font-black text-sm sm:text-base text-white">Подкастын нэр</h4>
+                                </div>
+                            </div>
+                            <audio id="main-podcast-audio" controls class="w-full sm:w-80 h-10 rounded-lg"></audio>
+                        </div>
+                    </div>
+
+                    <div id="podcast-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-purple-700">ДУГААР #14 • 18 МИНУТ</span>
+                                <h4 class="font-display font-black text-base text-slate-900 mt-1">Их Засаг хуулийн нууц ба Монгол төрийн ухаан</h4>
+                                <p class="text-xs font-semibold text-slate-600 mt-1">Хөтлөгч: Г.Болорцэцэг багш</p>
+                            </div>
+                            <button onclick="playPodcastItem(this, 'Их Засаг хуулийн нууц ба Монгол төрийн ухаан', '')" class="w-12 h-12 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/30 transition-transform active:scale-95">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold text-purple-700">ДУГААР #13 • 22 МИНУТ</span>
+                                <h4 class="font-display font-black text-base text-slate-900 mt-1">1911 оны Үндэсний эрх чөлөөний хувьсгалын баатрууд</h4>
+                                <p class="text-xs font-semibold text-slate-600 mt-1">Хөтлөгч: Г.Болорцэцэг багш</p>
+                            </div>
+                            <button onclick="playPodcastItem(this, '1911 оны Үндэсний эрх чөлөөний хувьсгалын баатрууд', '')" class="w-12 h-12 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/30 transition-transform active:scale-95">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ЦАХИМ ХИЧЭЭЛ -->
+                <div id="hub-lessons" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">💻 Видео & Цахим Хичээлийн Сан</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Хичээлээс хоцорсон эсвэл давтах шаардлагатай сурагчдад зориулсан бичлэг, конспект</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-extrabold">45+ Видео хичээл</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="h-28 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center text-white text-3xl mb-3 shadow-inner">
+                                    <i class="fa-solid fa-circle-play"></i>
+                                </div>
+                                <span class="text-[11px] font-extrabold text-amber-700">10-Р АНГИ • ТҮҮХ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-1">Манжийн эрхшээлийн үеийн Монгол орон</h4>
+                            </div>
+                            <button onclick="openLessonModal('Манжийн эрхшээлийн үеийн Монгол орон', '10-р анги • Түүх', '1691 оны Долоннуурын чуулганаас 1911 оны Үндэсний эрх чөлөөний хувьсгал хүртэлх 220 жилийн түүхэн үйл явц, засаг захиргааны хуваарь болон тусгаар тогтнолын төлөөх тэмцэл.')" class="mt-4 w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white text-xs font-extrabold transition-colors">
+                                Үзэх & Конспект татах
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="h-28 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 flex items-center justify-center text-white text-3xl mb-3 shadow-inner">
+                                    <i class="fa-solid fa-circle-play"></i>
+                                </div>
+                                <span class="text-[11px] font-extrabold text-indigo-700">11-Р АНГИ • НИЙГЭМ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-1">Зах зээлийн эдийн засаг ба Эрэлт, Нийлүүлэлт</h4>
+                            </div>
+                            <button onclick="openLessonModal('Зах зээлийн эдийн засаг ба Эрэлт, Нийлүүлэлт', '11-р анги • Нийгэм судлал', 'Зах зээлийн тэнцвэрт үнэ хэрхэн тогтох, эрэлт ба нийлүүлэлтийн хууль, төрөөс эдийн засгийг зохицуулах арга хэрэгслүүдийн тухай хичээл.')" class="mt-4 w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-800 hover:text-white text-xs font-extrabold transition-colors">
+                                Үзэх & Конспект татах
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="h-28 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-3xl mb-3 shadow-inner">
+                                    <i class="fa-solid fa-circle-play"></i>
+                                </div>
+                                <span class="text-[11px] font-extrabold text-emerald-700">12-Р АНГИ • ЭЕШ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-1">ЭЕШ-ийн 2-р хэсгийн задгай даалгавар ажиллах арга</h4>
+                            </div>
+                            <button onclick="openLessonModal('ЭЕШ-ийн 2-р хэсгийн задгай даалгавар ажиллах арга', '12-р анги • ЭЕШ Бэлтгэл', 'Харгалзуулах болон нөхөх даалгавруудыг алдаагүй хурдан гүйцэтгэх түлхүүр аргачлал, өмнөх оны жишиг даалгаврын задаргаа.')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white text-xs font-extrabold transition-colors">
+                                Үзэх & Конспект татах
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. ШАЛГАЛТ -->
+                <div id="hub-exams" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📝 Цахим Шалгалт ба Сорил</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Цагийн хязгаартай ЭЕШ-ийн жишиг шалгалт болон бүлэг сэдвийн сорилууд</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold">Оноо шууд бодогдоно</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">ИДЭВХТЭЙ ШАЛГАЛТ</span>
+                                    <span class="text-xs font-bold text-slate-500">⏱ 45 минут • 3 асуулт</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">Нийгмийн ухааны улирлын нэгдсэн шалгалт</h4>
+                                <p class="text-xs text-slate-600 mt-1">Улс төр, эрх зүй, соёл, эдийн засгийн сэдвүүдийг хамарсан сорил.</p>
+                            </div>
+                            <button onclick="startExam('social')" class="mt-4 py-2.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition-colors self-start shadow-md shadow-rose-500/20">
+                                Шалгалт эхлүүлэх →
+                            </button>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">ЭЕШ СОРИЛ</span>
+                                    <span class="text-xs font-bold text-slate-500">⏱ 80 минут • 3 асуулт</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">Монголын Түүх — ЭЕШ 2026 Жишиг Тест</h4>
+                                <p class="text-xs text-slate-600 mt-1">Боловсролын Үнэлгээний Төвийн блюпринтийн дагуу боловсруулсан.</p>
+                            </div>
+                            <button onclick="startExam('history')" class="mt-4 py-2.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors self-start shadow-md shadow-amber-500/20">
+                                Шалгалт эхлүүлэх →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. ГЭРИЙН ДААЛГАВАР -->
+                <div id="hub-homework" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📚 Гэрийн Даалгавар ба Бие Даалт</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Хичээл бүрийн гэрийн даалгаврын хугацаа болон гүйцэтгэл илгээх хэсэг</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-orange-100 text-orange-800 text-xs font-extrabold">2 идэвхтэй даалгавар</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">ХУГАЦАА: БААСАН 18:00</span>
+                                    <span class="text-xs font-bold text-slate-500">11-р анги • Түүх</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">Их Монгол Улсын засаг захиргааны бүтэц (Эссэ)</h4>
+                                <p class="text-xs text-slate-600 mt-1.5">Аравтын тогтолцоо ба Их Засаг хуулийн нийгэмд үзүүлсэн нөлөөг 250–300 үгэнд багтаан бичиж илгээнэ үү.</p>
+                            </div>
+                            <button onclick="openHomeworkModal('Их Монгол Улсын засаг захиргааны бүтэц (Эссэ)')" class="mt-4 py-2.5 px-5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold transition-colors self-start shadow-md shadow-orange-500/20">
+                                Даалгавар илгээх →
+                            </button>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">✔ ШАЛГАГДСАН (95/100)</span>
+                                    <span class="text-xs font-bold text-slate-500">11-р анги • Нийгэм</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">Монгол Улсын Үндсэн хуулийн 2-р бүлэг (Хүний эрх)</h4>
+                                <p class="text-xs text-slate-600 mt-1.5">Багшийн тэмдэглэл: "Жишээ баримтуудыг маш сайн холбож тайлбарласан байна. Баяр хүргэе!"</p>
+                            </div>
+                            <span class="mt-4 text-xs font-extrabold text-emerald-700">Илгээсэн огноо: 2026.11.27</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. СУРГАЛТЫН ХӨТӨЛБӨР -->
+                <div id="hub-curriculum" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">🗂️ Сургалтын Нэгдсэн Хөтөлбөр</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">БШУЯ-ны цөм хөтөлбөр болон ЭЕШ-ийн стандартад нийцсэн жилийн төлөвлөгөө</p>
+                        </div>
+                        <button onclick="showToast('2026-2027 оны сургалтын хөтөлбөр PDF хэлбэрээр татагдлаа')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-md shadow-blue-500/20">
+                            <i class="fa-solid fa-download mr-1"></i> Бүтэн хөтөлбөр татах
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-extrabold">I УЛИРАЛ (9–11 САР)</span>
+                            <h4 class="font-display font-black text-base text-slate-900 mt-3">Эртний ба Дундад Зууны Монгол</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 mt-2.5 list-disc pl-4">
+                                <li>Нүүдэлчдийн анхны төрт улсууд</li>
+                                <li>Их Монгол Улс ба Эзэнт гүрний мандал</li>
+                                <li>Нийгмийн бүтэц, соёлын өв</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">II УЛИРАЛ (12–2 САР)</span>
+                            <h4 class="font-display font-black text-base text-slate-900 mt-3">Шинэ Үеийн Түүх ба Улс Төр</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 mt-2.5 list-disc pl-4">
+                                <li>1911 ба 1921 оны хувьсгалын харьцуулалт</li>
+                                <li>Төрийн хэлбэр, дэглэм, сонгуулийн тогтолцоо</li>
+                                <li>Үндсэн хуульт ёс ба Хүний эрх</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">III УЛИРАЛ (3–5 САР)</span>
+                            <h4 class="font-display font-black text-base text-slate-900 mt-3">Эдийн Засаг ба ЭЕШ Нэгтгэл</h4>
+                            <ul class="text-xs text-slate-600 space-y-1.5 mt-2.5 list-disc pl-4">
+                                <li>Микро, Макро эдийн засгийн үндэс</li>
+                                <li>Олон улсын харилцаа ба Даяаршил</li>
+                                <li>ЭЕШ-ийн нэгдсэн сорил, задлан шинжилгээ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. ЗАРЛАЛ МЭДЭЭЛЭЛ -->
+                <div id="hub-announcements" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📢 Ангийн Зарлал & Мэдээлэл</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Олимпиад, эцэг эхийн хурал, нэмэлт давтлагын чухал мэдээллүүд</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-red-100 text-red-800 text-xs font-extrabold">Шинэ мэдээлэл</span>
+                    </div>
+                    <div class="space-y-3.5">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-red-50/60 border border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">ЧУХАЛ ЗАР</span>
+                                    <span class="text-xs font-bold text-slate-500">2026.12.01</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">Нийслэлийн Түүх, Нийгмийн ухааны Олимпиадын бүртгэл эхэллээ</h4>
+                                <p class="text-xs text-slate-600 mt-1">Оролцох хүсэлтэй 9–12-р ангийн сурагчид энэ Пүрэв гарагаас өмнө Г.Болорцэцэг багшид нэрээ өгнө үү.</p>
+                            </div>
+                            <button onclick="showToast('Олимпиадад оролцох хүсэлт багшид бүртгэгдлээ!')" class="shrink-0 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-md shadow-red-500/20">
+                                Бүртгүүлэх
+                            </button>
+                        </div>
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">ЭЦЭГ ЭХЧҮҮДЭД</span>
+                                    <span class="text-xs font-bold text-slate-500">2026.11.28</span>
+                                </div>
+                                <h4 class="font-display font-black text-base text-slate-900">12-р ангийн ЭЕШ-ийн сорилын дүнгийн хурал</h4>
+                                <p class="text-xs text-slate-600 mt-1">Энэ Бямба гарагийн 14:00 цагт Google Meet-ээр эцэг эхчүүдтэй ганцаарчилсан уулзалт хийнэ.</p>
+                            </div>
+                            <span class="shrink-0 text-xs font-extrabold text-indigo-600">📍 Цахим уулзалт</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. СУРАХ БИЧИГ -->
+                <div id="hub-textbooks" class="hub-panel hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200/70">
+                        <div>
+                            <h3 class="font-display text-xl font-black text-slate-900">📖 Цахим Сурах Бичиг & Гарын Авлага</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Хичээлд ашиглах үндсэн сурах бичиг болон багшийн боловсруулсан хураангуй номууд</p>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-800 text-xs font-extrabold">Үнэгүй татах сан</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-14 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl mb-3 shadow-md shadow-teal-500/20">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold text-teal-700">10-Р АНГИ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-0.5">Монголын Түүх X (Цахим сурах бичиг)</h4>
+                            </div>
+                            <button onclick="showToast('Монголын Түүх X сурах бичиг татагдаж эхэллээ')" class="mt-4 w-full py-2 rounded-xl bg-white border border-teal-200 hover:bg-teal-600 hover:text-white text-xs font-extrabold text-teal-800 transition-colors">
+                                <i class="fa-solid fa-file-arrow-down mr-1"></i> PDF Татах
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-14 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl mb-3 shadow-md shadow-indigo-500/20">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold text-indigo-700">11-Р АНГИ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-0.5">Нийгэм Судлал XI (Бүрэн эх)</h4>
+                            </div>
+                            <button onclick="showToast('Нийгэм Судлал XI сурах бичиг татагдаж эхэллээ')" class="mt-4 w-full py-2 rounded-xl bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-xs font-extrabold text-indigo-800 transition-colors">
+                                <i class="fa-solid fa-file-arrow-down mr-1"></i> PDF Татах
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-14 rounded-xl bg-amber-600 text-white flex items-center justify-center text-xl mb-3 shadow-md shadow-amber-500/20">
+                                    <i class="fa-solid fa-scroll"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold text-amber-700">ГАРЫН АВЛАГА</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-0.5">Түүхийн Он Цагийн Хэлхээс (Г.Болорцэцэг)</h4>
+                            </div>
+                            <button onclick="showToast('Он цагийн хэлхээс гарын авлага татагдаж эхэллээ')" class="mt-4 w-full py-2 rounded-xl bg-white border border-amber-200 hover:bg-amber-600 hover:text-white text-xs font-extrabold text-amber-800 transition-colors">
+                                <i class="fa-solid fa-file-arrow-down mr-1"></i> PDF Татах
+                            </button>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50/50 border border-rose-200 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-14 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl mb-3 shadow-md shadow-rose-500/20">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold text-rose-700">12-Р АНГИ • ЭЕШ</span>
+                                <h4 class="font-display font-black text-sm text-slate-900 mt-0.5">ЭЕШ-ийн 500 Түлхүүр Ойлголт & Тест</h4>
+                            </div>
+                            <button onclick="showToast('ЭЕШ-ийн 500 түлхүүр ойлголт татагдаж эхэллээ')" class="mt-4 w-full py-2 rounded-xl bg-white border border-rose-200 hover:bg-rose-600 hover:text-white text-xs font-extrabold text-rose-800 transition-colors">
+                                <i class="fa-solid fa-file-arrow-down mr-1"></i> PDF Татах
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. САНАЛ ХҮСЭЛТ -->
+                <div id="hub-feedback" class="hub-panel hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 bg-gradient-to-br from-pink-50 via-amber-50/60 to-white p-6 rounded-3xl border border-pink-100">
+                            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold">НЭЭЛТТЭЙ ХАРИЛЦАА</span>
+                            <h3 class="font-display text-xl font-black text-slate-900 mt-3 mb-2">💬 Санал Хүсэлт Илгээх</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                                Эрхэм эцэг эхчүүд болон сурагчид та бүхэн хичээлийн агуулга, цагийн хуваарь, хүүхдийнхээ сурлагын талаарх санал хүсэлтээ багш Г.Болорцэцэгт шууд илгээх боломжтой.
+                            </p>
+                            <div class="text-xs font-extrabold text-slate-700 space-y-1.5">
+                                <p>📞 Утас: 9911-XXXX</p>
+                                <p>📧 Имэйл: bolortsetseg.history@school.mn</p>
+                            </div>
+                        </div>
+                        <form onsubmit="submitFeedbackForm(event)" class="lg:col-span-7 space-y-3.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Таны нэр</label>
+                                    <input type="text" required placeholder="Овог, нэр" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:border-amber-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-700 mb-1">Хэн болох</label>
+                                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:border-amber-500 focus:outline-none">
+                                        <option>Сурагч</option>
+                                        <option>Эцэг эх / Асран хамгаалагч</option>
+                                        <option>Бусад</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-700 mb-1">Санал хүсэлтийн агуулга</label>
+                                <textarea rows="3" required placeholder="Багшид хэлэх санал, асуулт, хүсэлтээ энд бичнэ үү..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:border-amber-500 focus:outline-none"></textarea>
+                            </div>
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-pink-600 hover:from-amber-700 hover:to-pink-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-pink-500/20 transition-all">
+                                Санал хүсэлт илгээх →
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5 ИНТЕРАКТИВ ТҮҮХИЙН ОН ЦАГИЙН ХЭЛХЭЭС & ЭЕШ FLASHCARDS -->
+    <section class="py-16 px-4">
+        <div class="max-w-6xl mx-auto space-y-12">
+            
+            <!-- Түүхийн он цагийн хэлхээс -->
+            <div class="glass-card border border-white rounded-[2.25rem] p-6 sm:p-10 premium-shadow ring-1 ring-slate-200/70">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-widest">ИНТЕРАКТИВ ХЭЛХЭЭС</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-black text-slate-900 mt-2">⏳ Монголын Түүхийн Он Цагийн Хэлхээс</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500">Түүхэн үе дээр дарж дэлгэрэнгүй үзнэ үү</span>
+                </div>
+
+                <!-- Үечлэл сонгох товчнууд -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectEra('hunnu', this)" class="era-btn p-4 rounded-2xl border-2 border-amber-500 bg-amber-50/90 shadow-sm text-left transition-all">
+                        <span class="text-xs font-extrabold text-amber-700 block">НТӨ 209 он</span>
+                        <strong class="font-display text-sm sm:text-base font-black text-slate-900">Хүннү Гүрэн</strong>
+                    </button>
+                    <button onclick="selectEra('empire', this)" class="era-btn p-4 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-amber-300 text-left transition-all">
+                        <span class="text-xs font-extrabold text-slate-400 block">1206 он</span>
+                        <strong class="font-display text-sm sm:text-base font-black text-slate-900">Их Монгол Улс</strong>
+                    </button>
+                    <button onclick="selectEra('bogd', this)" class="era-btn p-4 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-amber-300 text-left transition-all">
+                        <span class="text-xs font-extrabold text-slate-400 block">1911 он</span>
+                        <strong class="font-display text-sm sm:text-base font-black text-slate-900">Эрх чөлөөний хувьсгал</strong>
+                    </button>
+                    <button onclick="selectEra('democracy', this)" class="era-btn p-4 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-amber-300 text-left transition-all">
+                        <span class="text-xs font-extrabold text-slate-400 block">1990 он</span>
+                        <strong class="font-display text-sm sm:text-base font-black text-slate-900">Ардчилсан хувьсгал</strong>
+                    </button>
+                </div>
+
+                <!-- Сонгосон үеийн агуулга -->
+                <div id="era-content" class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
+                            <span>🏹 Төв Азийн анхны нүүдэлчдийн төрт улс</span>
+                        </div>
+                        <h3 class="font-display text-xl font-black text-slate-900 mb-2">Хүннү Гүрэн (НТӨ 209 – НТ 93 он)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed max-w-2xl">Модун шаньюй Төв Азийн нүүдэлчин аймгуудыг нэгтгэж, аравтын зохион байгуулалттай хүчирхэг төрт улсыг байгуулсан нь Монголын төрт ёсны анхны тулгын чулуу болсон юм.</p>
+                    </div>
+                    <button onclick="openLessonModal('Хүннү Гүрэн (НТӨ 209 – НТ 93 он)', 'Түүхийн Он Цагийн Хэлхээс', 'Модун шаньюй Төв Азийн нүүдэлчин аймгуудыг нэгтгэж, аравтын зохион байгуулалттай хүчирхэг төрт улсыг байгуулсан нь Монголын төрт ёсны анхны тулгын чулуу болсон юм.')" class="shrink-0 px-5 py-3 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-md">
+                        Хичээл үзэх →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ЭЕШ Цээжлэх карт (Flashcards) -->
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-800 to-slate-900 rounded-[2.25rem] p-6 sm:p-10 text-white shadow-2xl shadow-indigo-900/20 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-5">
+                        <span class="px-3.5 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-extrabold">🃏 ЭЕШ-Д БЭЛДЭГЧДЭД</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-black mt-3 mb-3">Түлхүүр Ойлголт Цээжлэх Карт</h3>
+                        <p class="text-indigo-100 text-xs sm:text-sm leading-relaxed mb-6">
+                            Түүх, Нийгмийн ухааны шалгалтад хамгийн их ирдэг нэр томьёо, он цагийг картаа эргүүлж хурдан цээжлээрэй.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold transition-colors">← Өмнөх</button>
+                            <span id="fc-counter" class="text-xs font-extrabold text-indigo-200">1 / 5</span>
+                            <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-black transition-colors shadow-lg shadow-amber-500/20">Дараагийн карт →</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div onclick="flipFlashcard()" class="cursor-pointer bg-white text-slate-900 rounded-3xl p-6 sm:p-8 min-h-[220px] flex flex-col justify-between shadow-2xl hover:scale-[1.015] transition-all select-none">
+                            <div class="flex justify-between items-center">
+                                <span id="fc-tag" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">АСУУЛТ / ОЙЛГОЛТ</span>
+                                <span class="text-xs font-bold text-slate-400"><i class="fa-solid fa-rotate mr-1"></i> Дарж хариултыг харах</span>
+                            </div>
+                            <p id="fc-text" class="font-display text-lg sm:text-2xl font-black text-center my-4 text-slate-900">
+                                Монгол Улсын анхдугаар Үндсэн хууль хэдэн онд батлагдсан бэ?
+                            </p>
+                            <div class="text-center text-[11px] font-extrabold text-amber-600">
+                                Багш Г.Болорцэцэгийн ЭЕШ-ийн багц карт
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. СУРГАЛТЫН ЧИГЛЭЛҮҮД (Түүх & Нийгэм) -->
+    <section id="subjects" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-widest">СУРГАЛТЫН ХӨТӨЛБӨР</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-black text-slate-900 mt-3">Хичээл ба ЭЕШ Бэлтгэл</h2>
+                </div>
+
+                <!-- Шүүлтүүр -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm">
+                    <button onclick="filterCourse('all', this)" class="course-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-600 text-white shadow-sm transition-all">Бүгд</button>
+                    <button onclick="filterCourse('history', this)" class="course-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">Түүх (6–12 анги)</button>
+                    <button onclick="filterCourse('social', this)" class="course-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">Нийгэм судлал</button>
+                    <button onclick="filterCourse('eyesh', this)" class="course-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">ЭЕШ 800 Эрчимжүүлсэн</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Карт 1 -->
+                <div class="course-card glass-card border border-white rounded-[2rem] p-7 premium-shadow hover:-translate-y-1.5 transition-all flex flex-col justify-between ring-1 ring-slate-200/70" data-cat="history">
+                    <div>
+                        <div class="flex justify-between items-center mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">МОНГОЛ БА ДЭЛХИЙН ТҮҮХ</span>
+                            <span class="text-2xl">🗺️</span>
+                        </div>
+                        <h3 class="font-display text-xl font-black text-slate-900 mb-2">Түүхэн үйл явдлын зураглал ба Задлан шинжилгээ</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">6–11-р ангийн сурагчдад зориулсан он цагийн хэлхээс, түүхэн сурвалж бичигтэй ажиллах арга зүй.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200/70">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block">Сарын төлбөр</span>
+                            <span class="text-xl font-black text-slate-900">50,000₮</span>
+                        </div>
+                        <button onclick="openEnrollModal('Түүхэн үйл явдлын зураглал (6–11 анги)')" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold transition-colors shadow-md shadow-amber-500/20">
+                            Бүртгүүлэх →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карт 2 -->
+                <div class="course-card glass-card border border-white rounded-[2rem] p-7 premium-shadow hover:-translate-y-1.5 transition-all flex flex-col justify-between ring-1 ring-slate-200/70" data-cat="social">
+                    <div>
+                        <div class="flex justify-between items-center mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">НИЙГЭМ СУДЛАЛ</span>
+                            <span class="text-2xl">⚖️</span>
+                        </div>
+                        <h3 class="font-display text-xl font-black text-slate-900 mb-2">Улс төр, Эрх зүй, Эдийн засаг ба Соёл</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Нийгмийн харилцаа, хууль эрх зүйн мэдлэг, эдийн засгийн суурь ойлголтуудыг бодит жишээн дээр тайлбарлана.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200/70">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block">Сарын төлбөр</span>
+                            <span class="text-xl font-black text-slate-900">50,000₮</span>
+                        </div>
+                        <button onclick="openEnrollModal('Нийгэм судлал (Улс төр, Эрх зүй, Эдийн засаг)')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition-colors shadow-md shadow-indigo-500/20">
+                            Бүртгүүлэх →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карт 3 -->
+                <div class="course-card glass-card border-2 border-emerald-400/60 rounded-[2rem] p-7 premium-shadow hover:-translate-y-1.5 transition-all flex flex-col justify-between relative" data-cat="eyesh">
+                    <div>
+                        <div class="flex justify-between items-center mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">ЭЕШ 800 ОНОО</span>
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="font-display text-xl font-black text-slate-900 mb-2">12-р ангийн ЭЕШ-ийн Эрчимжүүлсэн Хөтөлбөр</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">Сүүлийн 10 жилийн ЭЕШ-ийн тестийн задаргаа, алдаа гаргадаг түгээмэл асуултууд ба эцэг эхэд өгөх 7 хоногийн тайлан.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-200/70">
+                        <div>
+                            <span class="text-xs font-semibold text-slate-400 block">Сарын төлбөр</span>
+                            <span class="text-xl font-black text-slate-900">75,000₮</span>
+                        </div>
+                        <button onclick="openEnrollModal('12-р ангийн ЭЕШ 800 Эрчимжүүлсэн Хөтөлбөр')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors shadow-md shadow-emerald-500/20">
+                            Бүртгүүлэх →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. БАГШИЙН ТАНИЛЦУУЛГА (Итгэлцэл төрүүлэх дээд зэрэглэлийн хэсэг) -->
+    <section id="teacher" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto glass-card border border-white rounded-[2.5rem] p-8 sm:p-12 premium-shadow ring-1 ring-slate-200/70 relative overflow-hidden">
+            <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                <!-- Багшийн зураг / Карт -->
+                <div class="md:col-span-4 text-center">
+                    <div class="relative w-44 h-52 mx-auto rounded-[2rem] bg-gradient-to-tr from-amber-500 via-orange-500 to-indigo-600 p-1.5 shadow-xl shadow-amber-500/20 mb-4 rotate-1 hover:rotate-0 transition-transform group">
+                        <img id="teacher-avatar" src="GEM_PHOTO_9B9E1D6C-5FAF-46C7-BF53-A3EB3B72C3CE_L0_001_75396463-F6B8-49DC-B976-F8F525533AA6_att.a5HhVwBIo3G4UnRaafrT3GU8lEDog3FuhCPShjxvXc0.jpeg" onerror="this.src='https://placehold.co/300x360/fef3c7/92400e?text=Г.Болорцэцэг+Багш'" alt="Багш Г.Болорцэцэг" class="w-full h-full object-cover object-top rounded-[1.6rem]">
+                        <label for="teacher-photo-input" title="Зураг солих" class="cursor-pointer absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-white/95 hover:bg-amber-500 text-slate-700 hover:text-white shadow-md flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-camera text-xs"></i>
+                        </label>
+                        <input type="file" id="teacher-photo-input" accept="image/*" class="hidden" onchange="previewTeacherPhoto(event)">
+                    </div>
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">✨ Шинэ үеийн залуу багш</span>
+                </div>
+
+                <!-- Багшийн мэдээлэл -->
+                <div class="md:col-span-8">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">БАГШИЙН МЭНДЧИЛГЭЭ</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-black text-slate-900 mt-1 mb-4">Г. Болорцэцэг</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 font-medium">
+                        "Сайн байна уу, эрхэм эцэг эхчүүд болон сурагчид аа! Намайг Г. Болорцэцэг гэдэг. Түүх, Нийгмийн ухааны багшийн гараагаа орчин үеийн технологи, интерактив арга зүйтэй хослуулан эхлүүлж байна. Миний зорилго бол хүүхэд бүртэй тулж ажиллаж, түүхийг сонирхолтойгоор ойлгуулан, нийгмийн амьдралд өөрийн байр сууриа зөв олох сэтгэлгээтэй иргэн болгон төлөвшүүлэх юм."
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-5 border-t border-slate-200/70">
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-black text-amber-600">100%</span>
+                            <span class="text-xs text-slate-500 font-bold">Шинэлэг, цахим арга зүй</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-black text-indigo-600">Ганцаарчилсан</span>
+                            <span class="text-xs text-slate-500 font-bold">Хүүхэд бүртэй тулж ажиллана</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-black text-emerald-600">Нээлттэй</span>
+                            <span class="text-xs text-slate-500 font-bold">Эцэг эхтэй шууд холбоо</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200/80 bg-white/80 backdrop-blur-md py-10 px-4 text-slate-500 text-sm">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="font-display font-black text-slate-900 text-lg">ТҮҮХ & <span class="text-amber-600">НИЙГЭМ</span></div>
+            <p class="font-semibold">© 2026 Г.Болорцэцэг багшийн цахим сургалтын платформ. Улаанбаатар хот.</p>
+            <div class="flex gap-4 text-lg text-slate-400">
+                <a href="#" class="hover:text-amber-600 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-indigo-600 transition-colors"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50 border border-slate-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+        <span id="toast-msg" class="text-xs sm:text-sm font-bold">Мэдэгдэл</span>
+    </div>
+
+    <!-- 1. НЭВТРЭХ ЦОНХ (LOGIN MODAL) -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('login-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 to-indigo-600 text-white flex items-center justify-center mx-auto mb-3 text-xl shadow-md">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <h3 class="font-display text-2xl font-black text-slate-900">Системд нэвтрэх</h3>
+                <p class="text-xs text-slate-500 mt-1">Г.Болорцэцэг багшийн цахим анги</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-5">
+                <button type="button" onclick="selectRole('student', this)" class="role-btn py-2 rounded-xl text-xs font-extrabold bg-white text-amber-700 shadow-sm transition-all">🎒 Сурагч</button>
+                <button type="button" onclick="selectRole('parent', this)" class="role-btn py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">👨‍👩‍👧 Эцэг эх</button>
+                <button type="button" onclick="selectRole('teacher', this)" class="role-btn py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">👩‍🏫 Багш</button>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Нэвтрэх нэр эсвэл Утасны дугаар</label>
+                    <input type="text" id="login-name" required value="Тэмүүлэн (11-р анги)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:outline-none text-sm font-semibold text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Нууц үг</label>
+                    <input type="password" id="login-pass" required value="123456" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-amber-500 focus:outline-none text-sm font-semibold text-slate-800">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-700 hover:to-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all">
+                    Нэвтрэх →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. ЦАХИМ ХИЧЭЭЛ & КОНСПЕКТ ЦОНХ (LESSON MODAL) -->
+    <div id="lesson-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('lesson-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="lesson-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">10-р анги • Түүх</span>
+            <h3 id="lesson-title" class="font-display text-xl sm:text-2xl font-black text-slate-900 mt-2 mb-4">Хичээлийн гарчиг</h3>
+            
+            <div class="aspect-video rounded-2xl bg-slate-900 flex flex-col items-center justify-center text-white mb-4 relative overflow-hidden">
+                <div class="w-16 h-16 rounded-full bg-amber-500/90 flex items-center justify-center text-2xl mb-2 shadow-lg cursor-pointer hover:scale-105 transition-transform" onclick="showToast('Видео хичээл тоглуулж эхэллээ')">
+                    <i class="fa-solid fa-play ml-1"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-300">Багш Г.Болорцэцэгийн тайлбар бичлэг (15:40)</p>
+            </div>
+
+            <p id="lesson-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">Тайлбар</p>
+            <div class="flex flex-wrap gap-3 justify-end">
+                <button onclick="showToast('PDF конспект амжилттай татагдлаа!')" class="px-4 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf"></i> Конспект татах (PDF)
+                </button>
+                <button onclick="closeModal('lesson-modal')" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Хаах</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. ЦАХИМ ШАЛГАЛТ ӨГӨХ ЦОНХ (EXAM MODAL) -->
+    <div id="exam-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('exam-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">ЦАХИМ ШАЛГАЛТ</span>
+                <span id="exam-progress" class="text-xs font-bold text-slate-500">Асуулт 1 / 3</span>
+            </div>
+            <h3 id="exam-title" class="font-display text-lg sm:text-xl font-black text-slate-900 mb-5">Шалгалтын нэр</h3>
+            <div id="exam-body" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- 4. СУРГАЛТАД БҮРТГҮҮЛЭХ ЦОНХ (ENROLL MODAL) -->
+    <div id="enroll-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('enroll-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">АНГИД БҮРТГҮҮЛЭХ</span>
+            <h3 id="enroll-course-name" class="font-display text-xl font-black text-slate-900 mt-2 mb-4">Сургалтын нэр</h3>
+            <form onsubmit="submitEnroll(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Сурагчийн овог, нэр</label>
+                    <input type="text" required placeholder="Жишээ: Бат-Эрдэнийн Тэмүүлэн" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-amber-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Анги</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-amber-500 focus:outline-none">
+                        <option>6–9-р анги (Дунд анги)</option>
+                        <option>10–11-р анги (Ахлах анги)</option>
+                        <option selected>12-р анги (ЭЕШ Бэлтгэл)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Эцэг эхийн утасны дугаар</label>
+                    <input type="tel" required placeholder="8811XXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-amber-500 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow-md transition-colors">
+                    Бүртгэл илгээх
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. ГЭРИЙН ДААЛГАВАР ИЛГЭЭХ ЦОНХ (HOMEWORK MODAL) -->
+    <div id="homework-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('homework-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">ГЭРИЙН ДААЛГАВАР ИЛГЭЭХ</span>
+            <h3 id="hw-modal-title" class="font-display text-lg font-black text-slate-900 mt-2 mb-4">Даалгаврын нэр</h3>
+            <form onsubmit="submitHomework(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Сурагчийн нэр, анги</label>
+                    <input type="text" required value="Тэмүүлэн (11-р анги)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-orange-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Хариулт / Эссэ бичих хэсэг</label>
+                    <textarea rows="4" required placeholder="Даалгаврын хариултаа энд бичнэ үү..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-orange-500 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm shadow-md transition-colors">
+                    Багшид илгээх
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. ШИНЭ ПОДКАСТ ОРУУЛАХ ЦОНХ (PODCAST UPLOAD MODAL) -->
+    <div id="podcast-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal('podcast-modal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center absolute top-5 right-5">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold">🎧 ШИНЭ ПОДКАСТ НИЙТЛЭХ</span>
+            <h3 class="font-display text-xl font-black text-slate-900 mt-2 mb-4">Бэлэн подкастаа оруулах</h3>
+            <form onsubmit="addNewPodcast(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Дугаарын нэр / Гарчиг</label>
+                    <input type="text" id="pod-title" required placeholder="Жишээ: Дугаар #15 • Монголын Нууц Товчоо" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-purple-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Дугаарын тоо</label>
+                        <input type="text" id="pod-ep" required value="ДУГААР #15" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-purple-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Анги / Чиглэл</label>
+                        <input type="text" id="pod-cat" required value="Түүх • 10-12 анги" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-purple-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Аудио файл сонгох (MP3, M4A, WAV)</label>
+                    <input type="file" id="pod-file" accept="audio/*" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 border border-slate-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Товч тайлбар (Сонголтоор)</label>
+                    <textarea id="pod-desc" rows="2" placeholder="Подкастын тухай товч мэдээлэл..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-purple-500 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm shadow-lg shadow-purple-500/20 transition-colors">
+                    Подкаст нийтлэх →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) {
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (m) {
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+        }
+
+        function openHomeworkModal(title) {
+            document.getElementById('hw-modal-title').textContent = title;
+            openModal('homework-modal');
+        }
+        function submitHomework(e) {
+            e.preventDefault();
+            closeModal('homework-modal');
+            showToast('Таны гэрийн даалгавар Г.Болорцэцэг багшид амжилттай илгээгдлээ!');
+        }
+
+        function submitFeedbackForm(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Таны санал хүсэлт багшид амжилттай илгээгдлээ. Баярлалаа!');
+        }
+
+        let selectedRole = 'student';
+        function openLoginModal() {
+            openModal('login-modal');
+        }
+        function selectRole(role, btn) {
+            selectedRole = role;
+            document.querySelectorAll('.role-btn').forEach(b => {
+                b.classList.remove('bg-white', 'text-amber-700', 'shadow-sm');
+                b.classList.add('text-slate-600');
+            });
+            btn.classList.remove('text-slate-600');
+            btn.classList.add('bg-white', 'text-amber-700', 'shadow-sm');
+
+            const nameInput = document.getElementById('login-name');
+            if (role === 'student') nameInput.value = 'Тэмүүлэн (11-р анги)';
+            if (role === 'parent') nameInput.value = 'Бат-Эрдэнэ (Эцэг эх)';
+            if (role === 'teacher') nameInput.value = 'Г.Болорцэцэг (Багш)';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const userName = document.getElementById('login-name').value;
+            closeModal('login-modal');
+
+            document.getElementById('auth-area-desktop').innerHTML = `
+                <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-extrabold text-slate-800">${userName}</span>
+                    <button onclick="logoutUser()" class="text-xs font-bold text-rose-600 hover:underline ml-1">Гарах</button>
+                </div>
+            `;
+            document.getElementById('auth-area-mobile').innerHTML = `
+                <div class="w-full flex items-center justify-between bg-amber-50 p-3 rounded-2xl border border-amber-200">
+                    <span class="text-xs font-extrabold text-slate-800">👤 ${userName}</span>
+                    <button onclick="logoutUser()" class="text-xs font-bold text-rose-600">Гарах</button>
+                </div>
+            `;
+
+            if (selectedRole === 'parent') {
+                switchPortal('parent');
+            } else {
+                switchPortal('student');
+            }
+            showToast(`Тавтай морил, ${userName}!`);
+        }
+
+        function logoutUser() {
+            document.getElementById('auth-area-desktop').innerHTML = `
+                <button onclick="openLoginModal()" class="text-xs sm:text-sm font-extrabold text-slate-700 hover:text-amber-700 px-4 py-2 rounded-full hover:bg-amber-50/80 transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-to-bracket text-amber-600"></i> Нэвтрэх
+                </button>
+                <a href="#teacher" class="rounded-full px-4 py-2 text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-amber-600 via-orange-500 to-indigo-600 hover:shadow-lg hover:shadow-amber-500/30 hover:scale-[1.02] transition-all flex items-center gap-1.5">
+                    <span>Багштай холбогдох</span>
+                </a>
+            `;
+            document.getElementById('auth-area-mobile').innerHTML = `
+                <button onclick="openLoginModal(); closeMobileMenu();" class="flex-1 py-2.5 rounded-2xl bg-slate-100 text-slate-700 text-sm font-bold">Нэвтрэх</button>
+                <a href="#teacher" onclick="closeMobileMenu()" class="flex-1 py-2.5 rounded-2xl bg-amber-600 text-white text-sm font-bold text-center">Багшийн тухай</a>
+            `;
+            showToast('Системээс гарлаа');
+        }
+
+        function openLessonModal(title, badge, desc) {
+            document.getElementById('lesson-title').textContent = title;
+            document.getElementById('lesson-badge').textContent = badge;
+            document.getElementById('lesson-desc').textContent = desc;
+            openModal('lesson-modal');
+        }
+
+        function openEnrollModal(courseName) {
+            document.getElementById('enroll-course-name').textContent = courseName;
+            openModal('enroll-modal');
+        }
+        function submitEnroll(e) {
+            e.preventDefault();
+            closeModal('enroll-modal');
+            showToast('Таны бүртгэлийн хүсэлт Багш Г.Болорцэцэгт амжилттай илгээгдлээ!');
+        }
+
+        const examQuestions = {
+            social: {
+                title: 'Нийгмийн ухааны улирлын нэгдсэн шалгалт',
+                items: [
+                    { q: 'Монгол Улсын Үндсэн хуульд зааснаар төрийн эрх барих дээд байгууллага аль нь вэ?', opts: ['Засгийн газар', 'Улсын Их Хурал', 'Үндсэн хуулийн цэц', 'Дээд шүүх'], ans: 1 },
+                    { q: 'Зах зээл дээр барааны үнэ өсөхөд эрэлтийн хэмжээ буурдаг нь ямар хууль вэ?', opts: ['Нийлүүлэлтийн хууль', 'Эрэлтийн хууль', 'Өрсөлдөөний хууль', 'Инфляцын хууль'], ans: 1 },
+                    { q: 'Нийгмийн давхраажилтын үндсэн хэмжүүрт аль нь хамаарах вэ?', opts: ['Эд баялаг, эрх мэдэл, нэр хүнд', 'Нас, хүйс', 'Оршин суугаа газар', 'Сонирхол, хобби'], ans: 0 }
+                ]
+            },
+            history: {
+                title: 'Монголын Түүх — ЭЕШ 2026 Жишиг Тест',
+                items: [
+                    { q: 'Хүннү гүрнийг үндэслэн байгуулагч хэн бэ?', opts: ['Түмэн шаньюй', 'Модун шаньюй', 'Хуханье шаньюй', 'Жижи шаньюй'], ans: 1 },
+                    { q: 'Монголын Нууц Товчоо хэдэн онд бичигдэж дууссан бэ?', opts: ['1206 он', '1227 он', '1240 он', '1260 он'], ans: 2 },
+                    { q: '1911 оны 12 сарын 29-нд Монгол Улсын хаанаар хэнийг өргөмжилсөн бэ?', opts: ['Чингис хаан', 'Богд Жавзандамба хутагт', 'Сүхбаатар', 'Чойбалсан'], ans: 1 }
+                ]
+            }
+        };
+        let curExam = null, curQIdx = 0, examScore = 0;
+
+        function startExam(type) {
+            curExam = examQuestions[type];
+            curQIdx = 0;
+            examScore = 0;
+            document.getElementById('exam-title').textContent = curExam.title;
+            renderExamQuestion();
+            openModal('exam-modal');
+        }
+
+        function renderExamQuestion() {
+            const total = curExam.items.length;
+            if (curQIdx >= total) {
+                document.getElementById('exam-progress').textContent = 'Дууссан';
+                document.getElementById('exam-body').innerHTML = `
+                    <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                        <div class="text-4xl mb-2">🏆</div>
+                        <h4 class="font-display text-xl font-black text-slate-900">Шалгалт амжилттай дууслаа!</h4>
+                        <p class="text-sm text-slate-600 mt-1">Таны авсан оноо: <strong class="text-emerald-700">${examScore} / ${total}</strong></p>
+                        <button onclick="closeModal('exam-modal')" class="mt-4 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Дүн хадгалах & Хаах</button>
+                    </div>
+                `;
+                return;
+            }
+            const item = curExam.items[curQIdx];
+            document.getElementById('exam-progress').textContent = `Асуулт ${curQIdx + 1} / ${total}`;
+            document.getElementById('exam-body').innerHTML = `
+                <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${curQIdx + 1}. ${item.q}</p>
+                <div class="space-y-2">
+                    ${item.opts.map((opt, i) => `
+                        <button onclick="answerExam(${i})" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 text-xs sm:text-sm font-bold text-slate-700 transition-all">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function answerExam(idx) {
+            if (idx === curExam.items[curQIdx].ans) examScore++;
+            curQIdx++;
+            renderExamQuestion();
+        }
+
+        document.getElementById('mobile-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function openHubTab(tabName) {
+            document.querySelectorAll('.hub-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const targetPanel = document.getElementById('hub-' + tabName);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.hub-tab-btn').forEach(btn => {
+                if (btn.dataset.hub === tabName) {
+                    btn.classList.remove('bg-white/90', 'border', 'border-slate-200/90', 'text-slate-700');
+                    btn.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-orange-500', 'text-white', 'shadow-lg', 'shadow-amber-500/20');
+                } else {
+                    btn.classList.remove('bg-gradient-to-r', 'from-amber-600', 'to-orange-500', 'text-white', 'shadow-lg', 'shadow-amber-500/20');
+                    btn.classList.add('bg-white/90', 'border', 'border-slate-200/90', 'text-slate-700');
+                }
+            });
+        }
+
+        function openPodcastModal() {
+            openModal('podcast-modal');
+        }
+
+        function addNewPodcast(e) {
+            e.preventDefault();
+            const title = document.getElementById('pod-title').value.trim();
+            const ep = document.getElementById('pod-ep').value.trim();
+            const cat = document.getElementById('pod-cat').value.trim();
+            const desc = document.getElementById('pod-desc').value.trim();
+            const fileInput = document.getElementById('pod-file');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const audioUrl = URL.createObjectURL(file);
+            const list = document.getElementById('podcast-list');
+
+            const card = document.createElement('div');
+            card.className = 'p-5 rounded-2xl bg-gradient-to-br from-purple-50 via-white to-amber-50/40 border-2 border-purple-300 flex items-center justify-between gap-4 shadow-sm';
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-extrabold">ШИНЭ</span>
+                        <span class="text-[11px] font-extrabold text-purple-700">${ep} • ${cat}</span>
+                    </div>
+                    <h4 class="font-display font-black text-base text-slate-900 mt-1">${title}</h4>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">${desc || 'Хөтлөгч: Г.Болорцэцэг багш'}</p>
+                </div>
+                <button type="button" class="w-12 h-12 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-purple-500/30 transition-transform active:scale-95">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            `;
+
+            const playBtn = card.querySelector('button');
+            playBtn.addEventListener('click', () => playPodcastItem(playBtn, title, audioUrl));
+
+            list.prepend(card);
+            e.target.reset();
+            closeModal('podcast-modal');
+            showToast(`🎧 "${title}" подкаст амжилттай нийтлэгдлээ!`);
+            playPodcastItem(playBtn, title, audioUrl);
+        }
+
+        function playPodcastItem(btn, title, audioUrl) {
+            const icon = btn.querySelector('i');
+            const isPlaying = icon.classList.contains('fa-pause');
+            const playerBar = document.getElementById('podcast-player-bar');
+            const audioEl = document.getElementById('main-podcast-audio');
+            const nowPlayingTitle = document.getElementById('now-playing-title');
+
+            document.querySelectorAll('#podcast-list button i').forEach(i => {
+                i.classList.remove('fa-pause');
+                i.classList.add('fa-play');
+            });
+
+            if (!isPlaying) {
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
+                if (audioUrl) {
+                    playerBar.classList.remove('hidden');
+                    nowPlayingTitle.textContent = title;
+                    if (audioEl.src !== audioUrl) {
+                        audioEl.src = audioUrl;
+                    }
+                    audioEl.play().catch(() => {});
+                }
+                showToast(`🎧 Подкаст тоглуулж байна: "${title}"`);
+            } else {
+                if (audioUrl && !audioEl.paused) {
+                    audioEl.pause();
+                }
+                showToast('Подкаст түр зогслоо');
+            }
+        }
+
+        function switchPortal(mode) {
+            const studentView = document.getElementById('view-student');
+            const parentView = document.getElementById('view-parent');
+            const tabStudent = document.getElementById('tab-student');
+            const tabParent = document.getElementById('tab-parent');
+
+            if (mode === 'student') {
+                studentView.classList.remove('hidden');
+                studentView.classList.add('grid');
+                parentView.classList.add('hidden');
+                parentView.classList.remove('grid');
+
+                tabStudent.classList.add('bg-gradient-to-r', 'from-amber-600', 'to-orange-500', 'text-white', 'shadow-md');
+                tabStudent.classList.remove('text-slate-600');
+                tabParent.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                tabParent.classList.add('text-slate-600');
+            } else {
+                parentView.classList.remove('hidden');
+                parentView.classList.add('grid');
+                studentView.classList.add('hidden');
+                studentView.classList.remove('grid');
+
+                tabParent.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                tabParent.classList.remove('text-slate-600');
+                tabStudent.classList.remove('bg-gradient-to-r', 'from-amber-600', 'to-orange-500', 'text-white', 'shadow-md');
+                tabStudent.classList.add('text-slate-600');
+            }
+        }
+
+        function checkQuiz(isCorrect, btn) {
+            document.querySelectorAll('.quiz-opt').forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            });
+            const feedback = document.getElementById('quiz-feedback');
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.innerHTML = '<span class="text-emerald-700 font-extrabold">🎉 Яг зөв! 1206 онд Чингис хаан хэмээн өргөмжилсөн. +50 XP!</span>';
+                showToast('Баяр хүргэе! Зөв хариуллаа +50 XP');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                feedback.innerHTML = '<span class="text-rose-600 font-extrabold">😅 Дахиад бодоод үзээрэй! 1206 оны Их Хуралдайг санаарай.</span>';
+            }
+        }
+
+        const eraData = {
+            hunnu: {
+                badge: '🏹 Төв Азийн анхны нүүдэлчдийн төрт улс',
+                title: 'Хүннү Гүрэн (НТӨ 209 – НТ 93 он)',
+                desc: 'Модун шаньюй Төв Азийн нүүдэлчин аймгуудыг нэгтгэж, аравтын зохион байгуулалттай хүчирхэг төрт улсыг байгуулсан нь Монголын төрт ёсны анхны тулгын чулуу болсон юм.'
+            },
+            empire: {
+                badge: '🐎 Дэлхийн түүхийг өөрчилсөн эзэнт гүрэн',
+                title: 'Их Монгол Улс (1206 – 1368 он)',
+                desc: 'Чингис хаан тархай бутархай Монгол аймгуудыг нэгтгэн Их Засаг хуулийг баталж, өрнө дорныг холбосон Торгоны замын аюулгүй байдлыг хангажээ.'
+            },
+            bogd: {
+                badge: '☀️ Тусгаар тогтнолын сэргэн мандалт',
+                title: 'Үндэсний Эрх Чөлөөний Хувьсгал (1911 он)',
+                desc: '200 гаруй жил үргэлжилсэн Манжийн ноёрхлыг түлхэн унагаж, Богд Жавзандамба хутагтыг хаан ширээнд залж Монгол Улс тусгаар тогтнолоо сэргээн тунхаглав.'
+            },
+            democracy: {
+                badge: '🕊️ Хүний эрх, эрх чөлөөний шинэ эрин',
+                title: 'Ардчилсан Хувьсгал (1990 он)',
+                desc: 'Тайван замаар өрнөсөн ардчилсан хувьсгалын үр дүнд Монгол Улс олон намын тогтолцоо, чөлөөт зах зээлийн эдийн засаг, хүний эрхийг дээдэлсэн Үндсэн хуультай болсон.'
+            }
+        };
+
+        function selectEra(key, btn) {
+            document.querySelectorAll('.era-btn').forEach(b => {
+                b.classList.remove('border-amber-500', 'bg-amber-50/90', 'shadow-sm');
+                b.classList.add('border-slate-200/80', 'bg-white');
+                b.querySelector('span').classList.remove('text-amber-700');
+                b.querySelector('span').classList.add('text-slate-400');
+            });
+            btn.classList.remove('border-slate-200/80', 'bg-white');
+            btn.classList.add('border-amber-500', 'bg-amber-50/90', 'shadow-sm');
+            btn.querySelector('span').classList.remove('text-slate-400');
+            btn.querySelector('span').classList.add('text-amber-700');
+
+            const item = eraData[key];
+            document.getElementById('era-content').innerHTML = `
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
+                        <span>${item.badge}</span>
+                    </div>
+                    <h3 class="font-display text-xl font-black text-slate-900 mb-2">${item.title}</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed max-w-2xl">${item.desc}</p>
+                </div>
+                <button onclick="openLessonModal('${item.title}', 'Түүхийн Он Цагийн Хэлхээс', '${item.desc}')" class="shrink-0 px-5 py-3 rounded-xl bg-slate-900 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors shadow-md">
+                    Хичээл үзэх →
+                </button>
+            `;
+        }
+
+        function filterCourse(cat, btn) {
+            document.querySelectorAll('.course-btn').forEach(b => {
+                b.classList.remove('bg-amber-600', 'text-white', 'shadow-sm');
+                b.classList.add('text-slate-600');
+            });
+            btn.classList.remove('text-slate-600');
+            btn.classList.add('bg-amber-600', 'text-white', 'shadow-sm');
+
+            document.querySelectorAll('.course-card').forEach(card => {
+                if (cat === 'all' || card.dataset.cat === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handleSearch() {
+            const val = document.getElementById('heroSearch').value.trim();
+            showToast(val ? `"${val}" сэдвийг хайж байна...` : 'Хайх сэдвээ бичнэ үү');
+        }
+
+        function quickSearch(term) {
+            document.getElementById('heroSearch').value = term;
+            handleSearch();
+        }
+
+        let timer;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = text;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        const flashcards = [
+            { q: 'Монгол Улсын анхдугаар Үндсэн хууль хэдэн онд батлагдсан бэ?', a: '1924 оны 11-р сарын 26-нд батлагдаж, БНМАУ-ыг тунхагласан.' },
+            { q: 'Инфляц (Inflation) гэж юу вэ?', a: 'Бараа үйлчилгээний ерөнхий үнийн түвшин өсөж, мөнгөний худалдан авах чадвар буурах үзэгдэл.' },
+            { q: 'Халх голын байлдаан хэдэн онд болсон бэ?', a: '1939 оны 5-р сараас 9-р сарын хооронд Зөвлөлт-Монголын цэрэг Японы Квантуны армийн эсрэг байлдсан.' },
+            { q: 'Эрх зүйт төрийн хамгийн гол зарчим юу вэ?', a: 'Хууль дээдлэх зарчим буюу төр болон иргэн бүр хуулийн өмнө тэгш эрхтэй, тэгш үүрэгтэй байх.' },
+            { q: 'Өгэдэй хаан хэдэн онд Их Монгол Улсын хаан ширээнд суусан бэ?', a: '1229 онд Хэрлэнгийн Хөдөө аралд болсон Их Хуралдайгаар хаан ширээнд өргөмжлөгдсөн.' }
+        ];
+        let fcIndex = 0;
+        let fcFlipped = false;
+
+        function renderFlashcard() {
+            const card = flashcards[fcIndex];
+            document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${flashcards.length}`;
+            const tag = document.getElementById('fc-tag');
+            const text = document.getElementById('fc-text');
+            if (!fcFlipped) {
+                tag.textContent = 'АСУУЛТ / ОЙЛГОЛТ';
+                tag.className = 'px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold';
+                text.textContent = card.q;
+            } else {
+                tag.textContent = '✔ ЗӨВ ХАРИУЛТ';
+                tag.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+                text.textContent = card.a;
+            }
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            fcIndex = (fcIndex + 1) % flashcards.length;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function previewTeacherPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                document.getElementById('teacher-avatar').src = url;
+                showToast('Багшийн зураг амжилттай шинэчлэгдлээ!');
+            }
+        }
+    </script>
+</body>
+</html>
